@@ -15,8 +15,13 @@
   --tech-cell:  34px;
 }
 
-/* ---- Fine technical grid behind the working area ------------------------ */
-.app-main {
+/* ---- Fine technical grid behind the working area ------------------------
+   The grid + its fade live on a decorative ::after BEHIND the content, never on
+   .app-main itself: a mask on a content element would fade the whole UI. The
+   shell already lifts .content to z-index 1, so z-index 0 here stays behind it. */
+.app-main { position: relative; }
+.app-main::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-image:
     repeating-linear-gradient(to right, var(--tech-grid) 0 1px, transparent 1px var(--tech-cell)),
     repeating-linear-gradient(to bottom, var(--tech-grid) 0 1px, transparent 1px var(--tech-cell));
