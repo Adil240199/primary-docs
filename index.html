@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru" class="landing-root" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ec">
+  <meta name="description" content="Adil помогает бухгалтерам сверять первичные документы и готовить строки для Excel и 1С — с человеком в контуре проверки.">
+  <title>Adil — первичка под контролем бухгалтера</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) { document.documentElement.dataset.theme = "light"; }
+    }());
+  </script>
+  <script defer src="assets/js/theme.js"></script>
+  <script defer src="assets/js/landing.js"></script>
+</head>
+<body class="landing-page">
+  <a class="skip-link" href="#main">Перейти к презентации</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5V8h4M9 12h6m-6 3h6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="Adil — главная">
+      <span class="site-mark" aria-hidden="true">A</span><span>Adil</span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Разделы презентации">
+      <a href="#process">Как работает</a>
+      <a href="#audience">Для кого</a>
+      <a href="#pilot">Пилот</a>
+    </nav>
+    <div class="site-actions">
+      <button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+        <svg class="icon" aria-hidden="true"><use data-theme-icon href="#i-moon"></use></svg>
+      </button>
+      <a class="button button-dark button-small" href="review.html">Открыть демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Инструмент для бухгалтеров</div>
+        <h1>Первичка, готовая к проверке.<br><em>И только потом — к выгрузке.</em></h1>
+        <p class="hero-lede">Adil помогает разобрать сканы счетов, накладных и актов: держит оригинал рядом с полями и показывает, где не сходятся суммы, НДС или реквизиты.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="review.html">Попробовать демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="text-link" href="#process">Посмотреть, как устроено</a>
+        </div>
+        <div class="hero-note"><span class="note-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Контроль остаётся у бухгалтера.<br>Автоматическое проведение не предлагается.</span></div>
+      </div>
+
+      <div class="hero-art" aria-label="Пример проверки документа в Adil">
+        <div class="art-glow"></div>
+        <div class="float-label label-top"><span class="pulse-mark"></span> ПРОВЕРКА НАЙДЕНА</div>
+        <div class="preview-window">
+          <div class="preview-chrome">
+            <div class="preview-brand"><span class="preview-mark">A</span><span>Adil <small>РАБОЧЕЕ МЕСТО</small></span></div>
+            <span class="preview-demo">УЧЕБНЫЙ ПРИМЕР</span>
+          </div>
+          <div class="preview-toolbar"><span>Счёт-фактура · СФ-284</span><span class="preview-state" id="hero-state">НУЖНА ПРОВЕРКА</span></div>
+          <div class="preview-grid">
+            <div class="paper-mini" aria-label="Макет счёта-фактуры">
+              <div class="mini-paper-head"><span>СЧЁТ-ФАКТУРА</span><span>№ СФ-284</span></div>
+              <div class="mini-paper-rule"></div>
+              <p>ООО «Маяк Снаб»</p>
+              <p class="mini-muted">Услуги хранения</p>
+              <div class="mini-paper-rule short"></div>
+              <div class="mini-total"><span>Без НДС</span><b>17 200 ₽</b></div>
+              <div class="mini-total"><span>НДС 22%</span><b id="hero-vat">3 200 ₽</b></div>
+              <div class="mini-paper-rule"></div>
+              <div class="mini-total mini-grand"><span>Итого</span><b id="hero-total">20 400 ₽</b></div>
+              <span class="paper-stamp">ОБРАЗЕЦ</span>
+            </div>
+            <div class="match-card" id="hero-match-card">
+              <div class="match-icon"><svg class="icon" aria-hidden="true"><use id="hero-match-icon" href="#i-eye"></use></svg></div>
+              <span class="match-kicker" id="hero-match-kicker">НДС не сходится</span>
+              <strong class="match-value" id="hero-match-value">3 200 ₽ <small>в документе</small></strong>
+              <div class="match-rule"><span id="hero-match-progress"></span></div>
+              <div class="match-expect"><span>По ставке 22%</span><b id="hero-expected">3 784 ₽</b></div>
+              <button class="match-button" id="scenario-toggle" type="button" aria-pressed="false">Показать исправление <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="preview-foot"><span><i></i> Человек принимает решение</span><span>Поля можно исправить</span></div>
+        </div>
+        <div class="float-label label-bottom"><span class="round-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Excel · CSV готов после проверки</div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Подход продукта">
+      <div><span class="proof-number">01</span><span>Оригинал всегда перед глазами</span></div>
+      <div><span class="proof-number">02</span><span>Сомнение объяснено словами</span></div>
+      <div><span class="proof-number">03</span><span>Подтверждает бухгалтер</span></div>
+    </section>
+
+    <section class="process-section section-wrap" id="process">
+      <div class="section-intro">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Понятный рабочий путь</div>
+        <h2>От скана до строки —<br><em>без чёрного ящика.</em></h2>
+        <p>Каждый шаг виден. Ни одна запись не попадает в выгрузку без явной проверки.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-tabs" role="group" aria-label="Шаги проверки документа">
+          <button type="button" class="process-tab" data-step="0" aria-pressed="true"><span>01</span> Добавить</button>
+          <button type="button" class="process-tab" data-step="1" aria-pressed="false"><span>02</span> Сверить</button>
+          <button type="button" class="process-tab" data-step="2" aria-pressed="false"><span>03</span> Выгрузить</button>
+        </div>
+        <div class="process-content">
+          <article class="process-panel" data-panel="0">
+            <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></div>
+            <span class="panel-kicker">ШАГ 01 · ДОКУМЕНТ</span>
+            <h3>Добавьте фото или скан</h3>
+            <p>Счёт, акт, накладная или УПД. В рабочем прототипе файл открывается в этой вкладке; распознавание пока не подключено.</p>
+            <a class="inline-link" href="review.html">Открыть рабочий экран <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </article>
+          <article class="process-panel" data-panel="1" hidden>
+            <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></div>
+            <span class="panel-kicker">ШАГ 02 · ПРОВЕРКА</span>
+            <h3>Сравните цифры с оригиналом</h3>
+            <p>Adil показывает сумму, ставку НДС и формат реквизитов. Бухгалтер решает, верна ли ставка и можно ли подтвердить документ.</p>
+            <button class="inline-link inline-button" type="button" data-show-correction>Проверить пример НДС <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </article>
+          <article class="process-panel" data-panel="2" hidden>
+            <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+            <span class="panel-kicker">ШАГ 03 · ВЫГРУЗКА</span>
+            <h3>Подтвердите и сохраните CSV</h3>
+            <p>В выгрузку идут только подтверждённые записи. CSV открывается в Excel; импорт в 1С зависит от конфигурации и в демо не подключён.</p>
+            <a class="inline-link" href="review.html#export">Посмотреть выгрузку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </article>
+          <div class="step-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="process-side">
+          <div class="side-topline"><span>ПРОВЕРКА ПЕРЕД ПОДТВЕРЖДЕНИЕМ</span><span class="side-live"><i></i> ВИДНО</span></div>
+          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>ИНН · формат</b><small>10 цифр</small></div><span class="check-state">совпадает</span></div>
+          <div class="side-check"><span class="check-sign" id="side-vat-sign"><svg class="icon" aria-hidden="true"><use id="side-vat-icon" href="#i-eye"></use></svg></span><div><b>НДС · арифметика</b><small id="side-vat-note">Ожидается 3 784 ₽</small></div><span class="check-state is-review" id="side-vat-state">сверить</span></div>
+          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>Сумма · итог</b><small>база + НДС</small></div><span class="check-state">проверено</span></div>
+          <div class="side-manual"><span class="manual-box" id="manual-box"></span><span id="manual-state">Решение за бухгалтером</span></div>
+          <button class="correction-button" id="side-correction" type="button">Показать, что произойдёт при исправлении <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience-section" id="audience">
+      <div class="section-wrap audience-layout">
+        <div class="section-intro audience-intro">
+          <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> Для ежедневной рутины</div>
+          <h2>Сделано вокруг<br><em>работы бухгалтера.</em></h2>
+          <p>Первая гипотеза — внешний экран проверки для специалистов, которые ведут документы нескольких компаний.</p>
+        </div>
+        <div class="audience-cards">
+          <article class="audience-card"><span class="audience-index">A / 01</span><h3>Бухгалтер на аутсорсе</h3><p>Разбирает первичку разных клиентов и хочет быстро замечать спорные суммы до переноса данных.</p><span class="audience-arrow">↗</span></article>
+          <article class="audience-card"><span class="audience-index">A / 02</span><h3>Небольшое бюро</h3><p>Ищет общий понятный порядок проверки, в котором видно оригинал, статус и подтверждённые записи.</p><span class="audience-arrow">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot-section section-wrap" id="pilot">
+      <div class="pilot-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Сначала доказать пользу</div>
+        <h2>Следующий шаг —<br><em>100 документов.</em></h2>
+        <p>Проверить, помогает ли такой экран быстрее разбирать реальные документы и не пропускает ли критичные расхождения.</p>
+        <a class="button button-dark" href="review.html">Посмотреть демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="pilot-details">
+        <div class="pilot-metric"><span class="metric-index">01</span><div><b>Точность полей</b><p>Номер, дата, ИНН, сумма и НДС — отдельно, до и после проверки.</p></div></div>
+        <div class="pilot-metric"><span class="metric-index">02</span><div><b>Время бухгалтера</b><p>Сравнить ручной ввод и проверку с оригиналом рядом.</p></div></div>
+        <div class="pilot-metric"><span class="metric-index">03</span><div><b>Безопасность ошибок</b><p>Зафиксировать, какие опасные расхождения заметны, а какие экран пропускает.</p></div></div>
+        <div class="pricing-hypothesis">
+          <div class="price-heading"><span>МОДЕЛЬ ОПЛАТЫ · ГИПОТЕЗА</span><span class="unvalidated">ЕЩЁ НЕ ПРОВЕРЕНА</span></div>
+          <div class="price-switch" role="group" aria-label="Гипотеза тарифа">
+            <button type="button" data-price="user" aria-pressed="true">За пользователя</button>
+            <button type="button" data-price="document" aria-pressed="false">За документ</button>
+          </div>
+          <div class="price-value" id="price-value">$20–80 <small>/ пользователь в месяц</small></div>
+          <p id="price-note">Диапазон из идеи. Готовность платить проверим после пилота.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="truth-section section-wrap">
+      <div class="truth-heading"><div class="eyebrow"><span class="eyebrow-mark"></span> Что уже работает</div><h2>Демо честно показывает границы.</h2></div>
+      <div class="truth-grid">
+        <div class="truth-item"><span class="truth-icon is-ready"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>Есть в демо</b><p>Редактирование полей, арифметика суммы и НДС, ручное подтверждение и CSV для Excel.</p></div></div>
+        <div class="truth-item"><span class="truth-icon is-next">↗</span><div><b>Нужно подключить отдельно</b><p>Распознавание OCR, проверку ИНН по реестрам и обмен с конкретной конфигурацией 1С.</p></div></div>
+        <div class="truth-item"><span class="truth-icon is-note">i</span><div><b>Ставку проверяет человек</b><p>Демо проверяет арифметику по выбранному проценту, но не определяет право на ставку или льготу.</p></div></div>
+      </div>
+      <details class="faq-item"><summary>Что происходит с файлом, который я добавляю в демо?</summary><p>Файл остаётся только в памяти текущей вкладки и не отправляется на сервер или в сервис распознавания. При перезагрузке страницы изменения сбрасываются.</p></details>
+    </section>
+
+    <section class="closing-cta">
+      <div class="closing-inner section-wrap"><span class="closing-orbit" aria-hidden="true"></span><div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> Посмотрите на процессе</div><h2>Попробуйте пройти<br><em>проверку сами.</em></h2><p>В демо уже есть учебные счета, акты и накладные — исправьте замечание и скачайте CSV.</p><a class="button button-lime" href="review.html">Открыть рабочий экран <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">A</span><span>Adil</span></a><span>Разбор первичных документов для бухгалтеров</span><a href="review.html">Рабочее демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>Adil · Разбор первички</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    }());
+  </script>
+  <script defer src="assets/js/theme.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к разбору документов</a>
+
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4.5h16v15H4z"/><path d="M4 13h4l1.5 2h5L16 13h4"/><path d="M8 8h8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5V8h4M9 12h6m-6 3h6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Боковая панель">
+      <a class="brand" href="index.html" aria-label="Adil — презентация продукта">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-copy"><strong>Adil</strong><small>ПЕРВИЧКА</small></span>
+      </a>
+
+      <div class="workspace-caption">БУХГАЛТЕРСКОЕ БЮРО</div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav-item" href="#queue" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg>
+          <span>Очередь</span><span class="nav-count" id="nav-review-count">3</span>
+        </a>
+        <a class="nav-item" href="#export">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Выгрузка</span><span class="nav-count" id="nav-export-count">3</span>
+        </a>
+        <a class="nav-item" href="#demo-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span>О демо</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="client-context">
+        <span class="context-label">Набор документов</span>
+        <strong>Декабрь 2026</strong>
+        <span>3 клиента · 6 файлов</span>
+      </div>
+      <div class="user-row">
+        <span class="avatar avatar-round" aria-hidden="true">A</span>
+        <span class="user-meta"><strong>Adil</strong><small>Бухгалтер</small></span>
+        <span class="presence-dot" aria-label="Рабочее место открыто"></span>
+      </div>
+    </aside>
+
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="breadcrumb"><a href="index.html">Adil</a><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg><strong>Разбор документов</strong></div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span></span> ДЕМО</span>
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+            <svg class="icon" aria-hidden="true"><use data-theme-icon href="#i-moon"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main">
+        <section class="page-head">
+          <div class="page-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Рабочее место бухгалтера</span>
+            <h1 class="page-title">Разбор первичных документов</h1>
+            <p>Сверьте поля с оригиналом и подтвердите только проверенное.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="upload-button" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+              Добавить файлы
+            </button>
+            <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple hidden>
+            <button class="btn btn-primary" id="export-top" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              Скачать CSV <span class="button-count" id="ready-count">3</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="demo-banner" id="demo-note" role="note">
+          <span class="banner-mark" aria-hidden="true">i</span>
+          <p><strong>Учебный сценарий.</strong> Организации и цифры вымышлены. OCR и обмен с 1С не подключены. Выбранные файлы остаются только в этой вкладке.</p>
+        </aside>
+
+        <section class="workspace" id="queue" aria-label="Очередь и проверка документов">
+          <aside class="queue-panel" aria-label="Очередь документов">
+            <div class="queue-heading">
+              <div><h2>Очередь</h2><p id="queue-meta">6 документов · 3 требуют проверки</p></div>
+              <button class="icon-btn next-btn" id="next-review" type="button" aria-label="Следующий документ на проверку" title="Следующий документ на проверку">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </div>
+            <div class="queue-filters" role="group" aria-label="Фильтр документов">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Все <span id="filter-all-count">6</span></button>
+              <button class="filter-chip" type="button" data-filter="review" aria-pressed="false">Проверить <span id="filter-review-count">3</span></button>
+              <button class="filter-chip" type="button" data-filter="approved" aria-pressed="false">Готовы <span id="filter-approved-count">3</span></button>
+            </div>
+            <ul class="queue-list" id="queue-list" aria-label="Документы в очереди"></ul>
+            <div class="queue-foot"><span>Перед выгрузкой</span><strong>Проверка бухгалтером</strong></div>
+          </aside>
+
+          <section class="review-area" aria-label="Проверка выбранного документа">
+            <section class="source-panel" aria-labelledby="source-heading">
+              <div class="section-head">
+                <div><h2 id="source-heading">Оригинал</h2><p id="source-caption">СФ-284_Маяк.pdf · учебный образец</p></div>
+                <span class="source-tag" id="source-tag">ОБРАЗЕЦ</span>
+              </div>
+              <div class="scan-stage" id="document-preview" aria-live="polite"></div>
+            </section>
+
+            <section class="fields-panel" aria-labelledby="fields-heading">
+              <div class="section-head fields-title">
+                <div><h2 id="fields-heading">Поля документа</h2><p>Значения для сверки и выгрузки</p></div>
+                <span class="source-tag source-tag-muted">ПРОВЕРКА</span>
+              </div>
+
+              <div class="checks-block" aria-labelledby="checks-heading">
+                <div class="checks-heading"><h3 id="checks-heading">Контроль перед подтверждением</h3><span id="check-summary">Есть замечания</span></div>
+                <ul class="validation-list" id="checks-list" aria-live="polite"></ul>
+              </div>
+
+              <form id="review-form" autocomplete="off">
+                <div class="form-grid">
+                  <label class="field"><span class="form-label">Вид документа</span>
+                    <select class="select" id="field-type" data-field="type">
+                      <option>Счёт</option><option>Счёт-фактура</option><option>Накладная</option><option>Акт</option><option>УПД</option>
+                    </select>
+                  </label>
+                  <label class="field"><span class="form-label">Номер</span><input class="input" id="field-number" data-field="number" type="text"></label>
+                  <label class="field"><span class="form-label">Дата</span><input class="input" id="field-date" data-field="date" type="date"></label>
+                  <label class="field field-wide"><span class="form-label">Контрагент</span><input class="input" id="field-supplier" data-field="supplier" type="text"></label>
+                  <label class="field"><span class="form-label">ИНН</span><input class="input" id="field-inn" data-field="inn" type="text" inputmode="numeric" maxlength="12" aria-describedby="inn-note"></label>
+                  <label class="field"><span class="form-label">КПП</span><input class="input" id="field-kpp" data-field="kpp" type="text" inputmode="numeric" maxlength="9"></label>
+                  <label class="field"><span class="form-label">Сумма без НДС, ₽</span><input class="input input-number" id="field-base" data-field="base" type="number" min="0" step="0.01"></label>
+                  <label class="field"><span class="form-label">Ставка НДС</span>
+                    <select class="select" id="field-rate" data-field="rate">
+                      <option value="0">0%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option><option value="22">22%</option>
+                    </select>
+                  </label>
+                  <label class="field"><span class="form-label">НДС, ₽</span><input class="input input-number" id="field-vat" data-field="vat" type="number" min="0" step="0.01"></label>
+                  <label class="field"><span class="form-label">Итого, ₽</span><input class="input input-number" id="field-total" data-field="total" type="number" min="0" step="0.01"></label>
+                </div>
+                <p class="form-note" id="inn-note">Проверяется формат ИНН; реестр не подключён. НДС считается по выбранной ставке, её применимость подтверждает бухгалтер.</p>
+
+                <label class="manual-confirm">
+                  <input id="manual-check" type="checkbox">
+                  <span><strong>Я сверил(а) реквизиты и суммы с оригиналом</strong><small>Подтверждение разблокируется после исправления замечаний.</small></span>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary approve-btn" id="approve-button" type="button" disabled>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                    Подтвердить документ
+                  </button>
+                  <button class="btn btn-ghost" id="next-button" type="button">Следующий на проверку</button>
+                </div>
+                <p class="approval-hint" id="approval-hint" aria-live="polite">Исправьте замечания и сверьте поля вручную.</p>
+              </form>
+            </section>
+          </section>
+        </section>
+
+        <section class="export-strip" id="export" aria-labelledby="export-heading">
+          <div class="export-copy">
+            <span class="export-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+            <div><h2 id="export-heading">Подтверждённые записи</h2><p><span id="export-count">3 документа</span> · CSV с разделителем «;», готовый для Excel. Формат импорта в 1С зависит от конфигурации.</p></div>
+          </div>
+          <button class="btn btn-secondary" id="export-bottom" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Скачать CSV
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-toast-msg></span></div>
+</body>
+</html>
