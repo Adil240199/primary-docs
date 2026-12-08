@@ -1,0 +1,51 @@
+/* ============================================================================
+   MOTION — view entrance, 2026 flavour (shared with the project line, see
+   project-flow DESIGN.md → Motion). Opening a page assembles it:
+   • plain-text headings build word-by-word, rising from a mask (kinetic type);
+   • blocks unfold into place in 3D perspective, hinged from their base;
+   • everything settles on a spring (--spring) with a light overshoot;
+   • a thin accent line scans down the assembled view once.
+   motion.js tags blocks .reveal-unit / headings .reveal-head and sets the order
+   (--reveal-i, --rw-i), then adds .is-entering. Off under reduced motion.
+   ============================================================================ */
+:root {
+  --spring: linear(0, 0.006, 0.025, 0.101 7.8%, 0.539 24.9%, 0.721, 0.849, 0.937 42.6%, 1.02, 1.049, 1.059 58%, 1.054, 1.033, 1.009 77%, 0.998, 0.994, 0.996, 1.002, 1.004, 1);
+}
+
+.rw-wrap .rw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+.rw-wrap .rw-i { display: inline-block; will-change: transform; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering .reveal-unit {
+    animation: block-assemble 0.8s var(--spring) both;
+    animation-delay: calc(var(--reveal-i, 0) * 70ms);
+    transform-origin: 50% 100%;
+    will-change: transform, opacity, filter;
+  }
+  @keyframes block-assemble {
+    0%   { opacity: 0; transform: perspective(1200px) rotateX(13deg) translateY(28px) scale(0.975); filter: blur(6px); }
+    55%  { filter: blur(0); }
+    100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); filter: blur(0); }
+  }
+
+  .is-entering .reveal-head .rw-i {
+    animation: word-rise 0.72s var(--spring) both;
+    animation-delay: calc(var(--reveal-i, 0) * 70ms + var(--rw-i, 0) * 58ms + 40ms);
+  }
+  @keyframes word-rise {
+    0%   { transform: translateY(118%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .scan-host.is-entering::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 4;
+    background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+    pointer-events: none; animation: view-scan 1.05s cubic-bezier(0.4, 0, 0.1, 1) both;
+  }
+  @keyframes view-scan {
+    0%   { opacity: 0; transform: translateY(-2px) scaleX(0.6); }
+    12%  { opacity: 0.8; }
+    85%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(72vh) scaleX(1); }
+  }
+}
