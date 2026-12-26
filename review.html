@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="en" data-theme="light" data-page="r">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2ea">
-  <title>Adil · Разбор первички</title>
+  <meta name="description" content="Adil demo: review primary documents with a human in the loop and export confirmed rows to CSV. Fictional data.">
+  <title>Adil · Primary Docs Review</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -20,14 +21,16 @@
       } catch (e) {
         document.documentElement.dataset.theme = "light";
       }
+      try { document.documentElement.lang = localStorage.getItem("adil-demo-lang") === "ru" ? "ru" : "en"; } catch (e) {}
     }());
   </script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/theme.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/motion.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к разбору документов</a>
+  <a class="skip-link" href="#main" data-i18n="r.skip">Skip to document review</a>
 
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4.5h16v15H4z"/><path d="M4 13h4l1.5 2h5L16 13h4"/><path d="M8 8h8"/></symbol>
@@ -46,38 +49,38 @@
   </svg>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar" aria-label="Боковая панель">
-      <a class="brand" href="index.html" aria-label="Adil — презентация продукта">
+    <aside class="sidebar" id="sidebar" aria-label="Side panel" data-i18n-aria="r.sidebarAria">
+      <a class="brand" href="index.html" aria-label="Adil — product presentation" data-i18n-aria="r.brandAria">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-copy"><strong>Adil</strong><small>ПЕРВИЧКА</small></span>
+        <span class="brand-copy"><strong>Adil</strong><small data-i18n="r.brandSub">PRIMARY DOCS</small></span>
       </a>
 
-      <div class="workspace-caption">БУХГАЛТЕРСКОЕ БЮРО</div>
-      <nav class="nav" aria-label="Основная навигация">
+      <div class="workspace-caption" data-i18n="r.workspaceCaption">ACCOUNTING FIRM</div>
+      <nav class="nav" aria-label="Main navigation" data-i18n-aria="r.navAria">
         <a class="nav-item" href="#queue" aria-current="page">
           <svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg>
-          <span>Очередь</span><span class="nav-count" id="nav-review-count">3</span>
+          <span data-i18n="r.navQueue">Queue</span><span class="nav-count" id="nav-review-count">3</span>
         </a>
         <a class="nav-item" href="#export">
           <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
-          <span>Выгрузка</span><span class="nav-count" id="nav-export-count">3</span>
+          <span data-i18n="r.navExport">Export</span><span class="nav-count" id="nav-export-count">3</span>
         </a>
         <a class="nav-item" href="#demo-note">
           <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-          <span>О демо</span>
+          <span data-i18n="r.navAbout">About the demo</span>
         </a>
       </nav>
 
       <div class="sidebar-spacer"></div>
       <div class="client-context">
-        <span class="context-label">Набор документов</span>
-        <strong>Декабрь 2026</strong>
-        <span>3 клиента · 6 файлов</span>
+        <span class="context-label" data-i18n="r.contextLabel">Document set</span>
+        <strong data-i18n="r.contextPeriod">December 2026</strong>
+        <span data-i18n="r.contextMeta">3 clients · 6 files</span>
       </div>
       <div class="user-row">
         <span class="avatar avatar-round" aria-hidden="true">A</span>
-        <span class="user-meta"><strong>Adil</strong><small>Бухгалтер</small></span>
-        <span class="presence-dot" aria-label="Рабочее место открыто"></span>
+        <span class="user-meta"><strong>Adil</strong><small data-i18n="r.userRole">Accountant</small></span>
+        <span class="presence-dot" aria-label="Workspace is open" data-i18n-aria="r.presenceAria"></span>
       </div>
     </aside>
 
@@ -85,13 +88,17 @@
 
     <div class="app-main">
       <header class="topbar">
-        <button class="icon-btn menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" data-i18n-aria="r.menuOpen" aria-expanded="false">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
-        <div class="breadcrumb"><a href="index.html">Adil</a><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg><strong>Разбор документов</strong></div>
+        <div class="breadcrumb"><a href="index.html">Adil</a><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg><strong data-i18n="r.crumb">Document review</strong></div>
         <div class="topbar-right">
-          <span class="demo-pill"><span></span> ДЕМО</span>
-          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+          </div>
+          <span class="demo-pill"><span></span> <span data-i18n="r.demoPill">DEMO</span></span>
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme" title="Switch to the dark theme">
             <svg class="icon" aria-hidden="true"><use data-theme-icon href="#i-moon"></use></svg>
           </button>
         </div>
@@ -100,101 +107,101 @@
       <main class="content" id="main">
         <section class="page-head">
           <div class="page-copy">
-            <span class="eyebrow"><span class="eyebrow-dot"></span>Рабочее место бухгалтера</span>
-            <h1 class="page-title">Разбор первичных документов</h1>
-            <p>Сверьте поля с оригиналом и подтвердите только проверенное.</p>
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="r.eyebrow">Accountant's workspace</span></span>
+            <h1 class="page-title" data-i18n="r.h1">Primary document review</h1>
+            <p data-i18n="r.lede">Check the fields against the original and confirm only what is verified.</p>
           </div>
           <div class="page-actions">
             <button class="btn btn-secondary" id="upload-button" type="button">
               <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
-              Добавить файлы
+              <span data-i18n="r.addFiles">Add files</span>
             </button>
             <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple hidden>
             <button class="btn btn-primary" id="export-top" type="button">
               <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
-              Скачать CSV <span class="button-count" id="ready-count">3</span>
+              <span data-i18n="r.downloadCsv">Download CSV</span> <span class="button-count" id="ready-count">3</span>
             </button>
           </div>
         </section>
 
         <aside class="demo-banner" id="demo-note" role="note">
           <span class="banner-mark" aria-hidden="true">i</span>
-          <p><strong>Учебный сценарий.</strong> Организации и цифры вымышлены. OCR и обмен с 1С не подключены. Выбранные файлы остаются только в этой вкладке.</p>
+          <p data-i18n-html="r.banner"><strong>Training scenario.</strong> Companies and figures are fictional. OCR and 1C exchange are not connected. Selected files stay only in this tab.</p>
         </aside>
 
-        <section class="workspace" id="queue" aria-label="Очередь и проверка документов">
-          <aside class="queue-panel" aria-label="Очередь документов">
+        <section class="workspace" id="queue" aria-label="Document queue and review" data-i18n-aria="r.workspaceAria">
+          <aside class="queue-panel" aria-label="Document queue" data-i18n-aria="r.queueAria">
             <div class="queue-heading">
-              <div><h2>Очередь</h2><p id="queue-meta">6 документов · 3 требуют проверки</p></div>
-              <button class="icon-btn next-btn" id="next-review" type="button" aria-label="Следующий документ на проверку" title="Следующий документ на проверку">
+              <div><h2 data-i18n="r.queueH2">Queue</h2><p id="queue-meta">6 documents · 3 need review</p></div>
+              <button class="icon-btn next-btn" id="next-review" type="button" aria-label="Next document to review" data-i18n-aria="r.nextAria" data-i18n-title="r.nextAria" title="Next document to review">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
               </button>
             </div>
-            <div class="queue-filters" role="group" aria-label="Фильтр документов">
-              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Все <span id="filter-all-count">6</span></button>
-              <button class="filter-chip" type="button" data-filter="review" aria-pressed="false">Проверить <span id="filter-review-count">3</span></button>
-              <button class="filter-chip" type="button" data-filter="approved" aria-pressed="false">Готовы <span id="filter-approved-count">3</span></button>
+            <div class="queue-filters" role="group" aria-label="Document filter" data-i18n-aria="r.filtersAria">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true"><span data-i18n="r.filterAll">All</span> <span id="filter-all-count">6</span></button>
+              <button class="filter-chip" type="button" data-filter="review" aria-pressed="false"><span data-i18n="r.filterReview">To review</span> <span id="filter-review-count">3</span></button>
+              <button class="filter-chip" type="button" data-filter="approved" aria-pressed="false"><span data-i18n="r.filterApproved">Ready</span> <span id="filter-approved-count">3</span></button>
             </div>
-            <ul class="queue-list" id="queue-list" aria-label="Документы в очереди"></ul>
-            <div class="queue-foot"><span>Перед выгрузкой</span><strong>Проверка бухгалтером</strong></div>
+            <ul class="queue-list" id="queue-list" aria-label="Documents in the queue" data-i18n-aria="r.queueListAria"></ul>
+            <div class="queue-foot"><span data-i18n="r.queueFoot1">Before export</span><strong data-i18n="r.queueFoot2">Accountant review</strong></div>
           </aside>
 
-          <section class="review-area" aria-label="Проверка выбранного документа">
+          <section class="review-area" aria-label="Review of the selected document" data-i18n-aria="r.reviewAria">
             <section class="source-panel" aria-labelledby="source-heading">
               <div class="section-head">
-                <div><h2 id="source-heading">Оригинал</h2><p id="source-caption">СФ-284_Маяк.pdf · учебный образец</p></div>
-                <span class="source-tag" id="source-tag">ОБРАЗЕЦ</span>
+                <div><h2 id="source-heading" data-i18n="r.sourceH2">Original</h2><p id="source-caption">SF-284_Mayak.pdf · training sample</p></div>
+                <span class="source-tag" id="source-tag">SAMPLE</span>
               </div>
               <div class="scan-stage" id="document-preview" aria-live="polite"></div>
             </section>
 
             <section class="fields-panel" aria-labelledby="fields-heading">
               <div class="section-head fields-title">
-                <div><h2 id="fields-heading">Поля документа</h2><p>Значения для сверки и выгрузки</p></div>
-                <span class="source-tag source-tag-muted">ПРОВЕРКА</span>
+                <div><h2 id="fields-heading" data-i18n="r.fieldsH2">Document fields</h2><p data-i18n="r.fieldsSub">Values for checking and export</p></div>
+                <span class="source-tag source-tag-muted" data-i18n="r.fieldsTag">REVIEW</span>
               </div>
 
               <div class="checks-block" aria-labelledby="checks-heading">
-                <div class="checks-heading"><h3 id="checks-heading">Контроль перед подтверждением</h3><span id="check-summary">Есть замечания</span></div>
+                <div class="checks-heading"><h3 id="checks-heading" data-i18n="r.checksH3">Checks before confirming</h3><span id="check-summary">Findings</span></div>
                 <ul class="validation-list" id="checks-list" aria-live="polite"></ul>
               </div>
 
               <form id="review-form" autocomplete="off">
                 <div class="form-grid">
-                  <label class="field"><span class="form-label">Вид документа</span>
+                  <label class="field"><span class="form-label" data-i18n="r.fType">Document type</span>
                     <select class="select" id="field-type" data-field="type">
-                      <option>Счёт</option><option>Счёт-фактура</option><option>Накладная</option><option>Акт</option><option>УПД</option>
+                      <option value="invoice" data-i18n="r.typeInvoice">Invoice</option><option value="vat-invoice" data-i18n="r.typeVatInvoice">VAT invoice</option><option value="waybill" data-i18n="r.typeWaybill">Waybill</option><option value="act" data-i18n="r.typeAct">Act</option><option value="upd" data-i18n="r.typeUpd">UTD (universal transfer document)</option>
                     </select>
                   </label>
-                  <label class="field"><span class="form-label">Номер</span><input class="input" id="field-number" data-field="number" type="text"></label>
-                  <label class="field"><span class="form-label">Дата</span><input class="input" id="field-date" data-field="date" type="date"></label>
-                  <label class="field field-wide"><span class="form-label">Контрагент</span><input class="input" id="field-supplier" data-field="supplier" type="text"></label>
-                  <label class="field"><span class="form-label">ИНН</span><input class="input" id="field-inn" data-field="inn" type="text" inputmode="numeric" maxlength="12" aria-describedby="inn-note"></label>
-                  <label class="field"><span class="form-label">КПП</span><input class="input" id="field-kpp" data-field="kpp" type="text" inputmode="numeric" maxlength="9"></label>
-                  <label class="field"><span class="form-label">Сумма без НДС, ₽</span><input class="input input-number" id="field-base" data-field="base" type="number" min="0" step="0.01"></label>
-                  <label class="field"><span class="form-label">Ставка НДС</span>
+                  <label class="field"><span class="form-label" data-i18n="r.fNumber">Number</span><input class="input" id="field-number" data-field="number" type="text"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fDate">Date</span><input class="input" id="field-date" data-field="date" type="date"></label>
+                  <label class="field field-wide"><span class="form-label" data-i18n="r.fSupplier">Counterparty</span><input class="input" id="field-supplier" data-field="supplier" type="text"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fInn">TIN</span><input class="input" id="field-inn" data-field="inn" type="text" inputmode="numeric" maxlength="12" aria-describedby="inn-note"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fKpp">KPP</span><input class="input" id="field-kpp" data-field="kpp" type="text" inputmode="numeric" maxlength="9"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fBase">Amount excl. VAT, ₽</span><input class="input input-number" id="field-base" data-field="base" type="number" min="0" step="0.01"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fRate">VAT rate</span>
                     <select class="select" id="field-rate" data-field="rate">
                       <option value="0">0%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option><option value="22">22%</option>
                     </select>
                   </label>
-                  <label class="field"><span class="form-label">НДС, ₽</span><input class="input input-number" id="field-vat" data-field="vat" type="number" min="0" step="0.01"></label>
-                  <label class="field"><span class="form-label">Итого, ₽</span><input class="input input-number" id="field-total" data-field="total" type="number" min="0" step="0.01"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fVat">VAT, ₽</span><input class="input input-number" id="field-vat" data-field="vat" type="number" min="0" step="0.01"></label>
+                  <label class="field"><span class="form-label" data-i18n="r.fTotal">Total, ₽</span><input class="input input-number" id="field-total" data-field="total" type="number" min="0" step="0.01"></label>
                 </div>
-                <p class="form-note" id="inn-note">Проверяется формат ИНН; реестр не подключён. НДС считается по выбранной ставке, её применимость подтверждает бухгалтер.</p>
+                <p class="form-note" id="inn-note" data-i18n="r.innNote">Only the TIN format is checked; the registry is not connected. VAT is calculated at the chosen rate; whether it applies is confirmed by the accountant.</p>
 
                 <label class="manual-confirm">
                   <input id="manual-check" type="checkbox">
-                  <span><strong>Я сверил(а) реквизиты и суммы с оригиналом</strong><small>Подтверждение разблокируется после исправления замечаний.</small></span>
+                  <span><strong data-i18n="r.manualH">I checked the details and amounts against the original</strong><small data-i18n="r.manualSub">Confirmation unlocks after the findings are fixed.</small></span>
                 </label>
 
                 <div class="form-actions">
                   <button class="btn btn-primary approve-btn" id="approve-button" type="button" disabled>
                     <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-                    Подтвердить документ
+                    <span data-i18n="r.approve">Confirm the document</span>
                   </button>
-                  <button class="btn btn-ghost" id="next-button" type="button">Следующий на проверку</button>
+                  <button class="btn btn-ghost" id="next-button" type="button" data-i18n="r.nextBtn">Next to review</button>
                 </div>
-                <p class="approval-hint" id="approval-hint" aria-live="polite">Исправьте замечания и сверьте поля вручную.</p>
+                <p class="approval-hint" id="approval-hint" aria-live="polite">Fix the findings and check the fields manually.</p>
               </form>
             </section>
           </section>
@@ -203,13 +210,17 @@
         <section class="export-strip" id="export" aria-labelledby="export-heading">
           <div class="export-copy">
             <span class="export-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-            <div><h2 id="export-heading">Подтверждённые записи</h2><p><span id="export-count">3 документа</span> · CSV с разделителем «;», готовый для Excel. Формат импорта в 1С зависит от конфигурации.</p></div>
+            <div><h2 id="export-heading" data-i18n="r.exportH2">Confirmed records</h2><p><span id="export-count">3 documents</span> <span data-i18n="r.exportText">· CSV with a “;” separator, ready for Excel. The 1C import format depends on the configuration.</span></p></div>
           </div>
           <button class="btn btn-secondary" id="export-bottom" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Скачать CSV
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span data-i18n="r.downloadCsv">Download CSV</span>
           </button>
         </section>
       </main>
+      <footer class="app-footer">
+        <span data-i18n="r.footerText">Adil — primary document review demo, fictional data</span>
+        <a href="https://adillab.is-a.dev/" data-i18n="r.footerPortfolio">Adil — portfolio</a>
+      </footer>
     </div>
   </div>
 

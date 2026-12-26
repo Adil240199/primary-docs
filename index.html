@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru" class="landing-root" data-theme="light">
+<html lang="en" class="landing-root" data-theme="light" data-page="l">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4ec">
-  <meta name="description" content="Adil помогает бухгалтерам сверять первичные документы и готовить строки для Excel и 1С — с человеком в контуре проверки.">
-  <title>Adil — первичка под контролем бухгалтера</title>
+  <meta name="description" content="Adil helps accountants reconcile primary documents and prepare rows for Excel and 1C, with a human in the review loop.">
+  <title>Adil — primary documents under the accountant's control</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -18,14 +18,16 @@
         var saved = localStorage.getItem("theme");
         document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       } catch (e) { document.documentElement.dataset.theme = "light"; }
+      try { document.documentElement.lang = localStorage.getItem("adil-demo-lang") === "ru" ? "ru" : "en"; } catch (e) {}
     }());
   </script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/theme.js"></script>
   <script defer src="assets/js/landing.js"></script>
   <script defer src="assets/js/motion.js"></script>
 </head>
 <body class="landing-page">
-  <a class="skip-link" href="#main">Перейти к презентации</a>
+  <a class="skip-link" href="#main" data-i18n="l.skip">Skip to the presentation</a>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/></symbol>
@@ -36,122 +38,126 @@
   </svg>
 
   <header class="site-header">
-    <a class="site-brand" href="index.html" aria-label="Adil — главная">
+    <a class="site-brand" href="index.html" aria-label="Adil — home" data-i18n-aria="l.brandAria">
       <span class="site-mark" aria-hidden="true">A</span><span>Adil</span>
     </a>
-    <button class="site-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Разделы презентации">
-      <a href="#process">Как работает</a>
-      <a href="#audience">Для кого</a>
-      <a href="#pilot">Пилот</a>
+    <button class="site-menu-toggle" type="button" aria-label="Open menu" data-i18n-aria="l.menuOpen" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Presentation sections" data-i18n-aria="l.navAria">
+      <a href="#process" data-i18n="l.navProcess">How it works</a>
+      <a href="#audience" data-i18n="l.navAudience">Who it is for</a>
+      <a href="#pilot" data-i18n="l.navPilot">Pilot</a>
     </nav>
     <div class="site-actions">
-      <button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme" title="Switch to the dark theme">
         <svg class="icon" aria-hidden="true"><use data-theme-icon href="#i-moon"></use></svg>
       </button>
-      <a class="button button-dark button-small" href="review.html">Открыть демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a class="button button-dark button-small" href="review.html"><span data-i18n="l.openDemo">Open the demo</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero section-wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-mark"></span> Инструмент для бухгалтеров</div>
-        <h1>Первичка, готовая к проверке.<br><em>И только потом — к выгрузке.</em></h1>
-        <p class="hero-lede">Adil помогает разобрать сканы счетов, накладных и актов: держит оригинал рядом с полями и показывает, где не сходятся суммы, НДС или реквизиты.</p>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> <span data-i18n="l.eyebrow">A tool for accountants</span></div>
+        <h1 data-i18n-html="l.h1">Primary documents, ready to review.<br><em>Only then — ready to export.</em></h1>
+        <p class="hero-lede" data-i18n="l.lede">Adil helps sort scans of invoices, waybills and acts: it keeps the original next to the fields and shows where amounts, VAT or details do not add up.</p>
         <div class="hero-actions">
-          <a class="button button-lime" href="review.html">Попробовать демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          <a class="text-link" href="#process">Посмотреть, как устроено</a>
+          <a class="button button-lime" href="review.html"><span data-i18n="l.tryDemo">Try the demo</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="text-link" href="#process" data-i18n="l.seeHow">See how it works</a>
         </div>
-        <div class="hero-note"><span class="note-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span>Контроль остаётся у бухгалтера.<br>Автоматическое проведение не предлагается.</span></div>
+        <div class="hero-note"><span class="note-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span data-i18n-html="l.heroNote">Control stays with the accountant.<br>Automatic posting is not offered.</span></div>
       </div>
 
-      <div class="hero-art" aria-label="Пример проверки документа в Adil">
+      <div class="hero-art" aria-label="Example of a document check in Adil" data-i18n-aria="l.heroArtAria">
         <div class="art-glow"></div>
-        <div class="float-label label-top"><span class="pulse-mark"></span> ПРОВЕРКА НАЙДЕНА</div>
+        <div class="float-label label-top"><span class="pulse-mark"></span> <span data-i18n="l.floatTop">CHECK FOUND</span></div>
         <div class="preview-window">
           <div class="preview-chrome">
-            <div class="preview-brand"><span class="preview-mark">A</span><span>Adil <small>РАБОЧЕЕ МЕСТО</small></span></div>
-            <span class="preview-demo">УЧЕБНЫЙ ПРИМЕР</span>
+            <div class="preview-brand"><span class="preview-mark">A</span><span>Adil <small data-i18n="l.previewWorkspace">WORKSPACE</small></span></div>
+            <span class="preview-demo" data-i18n="l.previewDemo">TRAINING EXAMPLE</span>
           </div>
-          <div class="preview-toolbar"><span>Счёт-фактура · СФ-284</span><span class="preview-state" id="hero-state">НУЖНА ПРОВЕРКА</span></div>
+          <div class="preview-toolbar"><span data-i18n="l.previewDoc">VAT invoice · SF-284</span><span class="preview-state" id="hero-state">NEEDS REVIEW</span></div>
           <div class="preview-grid">
-            <div class="paper-mini" aria-label="Макет счёта-фактуры">
-              <div class="mini-paper-head"><span>СЧЁТ-ФАКТУРА</span><span>№ СФ-284</span></div>
+            <div class="paper-mini" aria-label="Mock VAT invoice" data-i18n-aria="l.paperAria">
+              <div class="mini-paper-head"><span data-i18n="l.paperTitle">VAT INVOICE</span><span data-i18n="l.paperNumber">No. SF-284</span></div>
               <div class="mini-paper-rule"></div>
-              <p>ООО «Маяк Снаб»</p>
-              <p class="mini-muted">Услуги хранения</p>
+              <p data-i18n="l.paperSupplier">Mayak Snab LLC</p>
+              <p class="mini-muted" data-i18n="l.paperItem">Storage services</p>
               <div class="mini-paper-rule short"></div>
-              <div class="mini-total"><span>Без НДС</span><b>17 200 ₽</b></div>
-              <div class="mini-total"><span>НДС 22%</span><b id="hero-vat">3 200 ₽</b></div>
+              <div class="mini-total"><span data-i18n="l.paperBase">Excluding VAT</span><b>17,200 ₽</b></div>
+              <div class="mini-total"><span data-i18n="l.paperVat">VAT 22%</span><b id="hero-vat">3,200 ₽</b></div>
               <div class="mini-paper-rule"></div>
-              <div class="mini-total mini-grand"><span>Итого</span><b id="hero-total">20 400 ₽</b></div>
-              <span class="paper-stamp">ОБРАЗЕЦ</span>
+              <div class="mini-total mini-grand"><span data-i18n="l.paperTotal">Total</span><b id="hero-total">20,400 ₽</b></div>
+              <span class="paper-stamp" data-i18n="l.paperStamp">SAMPLE</span>
             </div>
             <div class="match-card" id="hero-match-card">
               <div class="match-icon"><svg class="icon" aria-hidden="true"><use id="hero-match-icon" href="#i-eye"></use></svg></div>
-              <span class="match-kicker" id="hero-match-kicker">НДС не сходится</span>
-              <strong class="match-value" id="hero-match-value">3 200 ₽ <small>в документе</small></strong>
+              <span class="match-kicker" id="hero-match-kicker">VAT does not add up</span>
+              <strong class="match-value" id="hero-match-value">3,200 ₽ <small>in the document</small></strong>
               <div class="match-rule"><span id="hero-match-progress"></span></div>
-              <div class="match-expect"><span>По ставке 22%</span><b id="hero-expected">3 784 ₽</b></div>
-              <button class="match-button" id="scenario-toggle" type="button" aria-pressed="false">Показать исправление <span aria-hidden="true">↗</span></button>
+              <div class="match-expect"><span data-i18n="l.matchExpect">At the 22% rate</span><b id="hero-expected">3,784 ₽</b></div>
+              <button class="match-button" id="scenario-toggle" type="button" aria-pressed="false">Show the fix <span aria-hidden="true">↗</span></button>
             </div>
           </div>
-          <div class="preview-foot"><span><i></i> Человек принимает решение</span><span>Поля можно исправить</span></div>
+          <div class="preview-foot"><span><i></i> <span data-i18n="l.previewFoot1">A human makes the decision</span></span><span data-i18n="l.previewFoot2">Fields can be corrected</span></div>
         </div>
-        <div class="float-label label-bottom"><span class="round-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Excel · CSV готов после проверки</div>
+        <div class="float-label label-bottom"><span class="round-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> <span data-i18n="l.floatBottom">Excel · CSV ready after review</span></div>
       </div>
     </section>
 
-    <section class="proof-strip" aria-label="Подход продукта">
-      <div><span class="proof-number">01</span><span>Оригинал всегда перед глазами</span></div>
-      <div><span class="proof-number">02</span><span>Сомнение объяснено словами</span></div>
-      <div><span class="proof-number">03</span><span>Подтверждает бухгалтер</span></div>
+    <section class="proof-strip" aria-label="Product approach" data-i18n-aria="l.proofAria">
+      <div><span class="proof-number">01</span><span data-i18n="l.proof1">The original is always in view</span></div>
+      <div><span class="proof-number">02</span><span data-i18n="l.proof2">Every doubt is explained in words</span></div>
+      <div><span class="proof-number">03</span><span data-i18n="l.proof3">The accountant confirms</span></div>
     </section>
 
     <section class="process-section section-wrap" id="process">
       <div class="section-intro">
-        <div class="eyebrow"><span class="eyebrow-mark"></span> Понятный рабочий путь</div>
-        <h2>От скана до строки —<br><em>без чёрного ящика.</em></h2>
-        <p>Каждый шаг виден. Ни одна запись не попадает в выгрузку без явной проверки.</p>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> <span data-i18n="l.processEyebrow">A clear working path</span></div>
+        <h2 data-i18n-html="l.processH2">From scan to row —<br><em>no black box.</em></h2>
+        <p data-i18n="l.processIntro">Every step is visible. No record reaches the export without an explicit check.</p>
       </div>
       <div class="process-card">
-        <div class="process-tabs" role="group" aria-label="Шаги проверки документа">
-          <button type="button" class="process-tab" data-step="0" aria-pressed="true"><span>01</span> Добавить</button>
-          <button type="button" class="process-tab" data-step="1" aria-pressed="false"><span>02</span> Сверить</button>
-          <button type="button" class="process-tab" data-step="2" aria-pressed="false"><span>03</span> Выгрузить</button>
+        <div class="process-tabs" role="group" aria-label="Document review steps" data-i18n-aria="l.stepsAria">
+          <button type="button" class="process-tab" data-step="0" aria-pressed="true"><span>01</span> <span data-i18n="l.step1Tab">Add</span></button>
+          <button type="button" class="process-tab" data-step="1" aria-pressed="false"><span>02</span> <span data-i18n="l.step2Tab">Check</span></button>
+          <button type="button" class="process-tab" data-step="2" aria-pressed="false"><span>03</span> <span data-i18n="l.step3Tab">Export</span></button>
         </div>
         <div class="process-content">
           <article class="process-panel" data-panel="0">
             <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></div>
-            <span class="panel-kicker">ШАГ 01 · ДОКУМЕНТ</span>
-            <h3>Добавьте фото или скан</h3>
-            <p>Счёт, акт, накладная или УПД. В рабочем прототипе файл открывается в этой вкладке; распознавание пока не подключено.</p>
-            <a class="inline-link" href="review.html">Открыть рабочий экран <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <span class="panel-kicker" data-i18n="l.step1Kicker">STEP 01 · DOCUMENT</span>
+            <h3 data-i18n="l.step1H3">Add a photo or a scan</h3>
+            <p data-i18n="l.step1Text">An invoice, act, waybill or universal transfer document. In the working prototype the file opens in this tab; recognition is not connected yet.</p>
+            <a class="inline-link" href="review.html"><span data-i18n="l.step1Link">Open the workspace</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </article>
           <article class="process-panel" data-panel="1" hidden>
             <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></div>
-            <span class="panel-kicker">ШАГ 02 · ПРОВЕРКА</span>
-            <h3>Сравните цифры с оригиналом</h3>
-            <p>Adil показывает сумму, ставку НДС и формат реквизитов. Бухгалтер решает, верна ли ставка и можно ли подтвердить документ.</p>
-            <button class="inline-link inline-button" type="button" data-show-correction>Проверить пример НДС <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            <span class="panel-kicker" data-i18n="l.step2Kicker">STEP 02 · REVIEW</span>
+            <h3 data-i18n="l.step2H3">Compare the figures with the original</h3>
+            <p data-i18n="l.step2Text">Adil shows the amount, the VAT rate and the format of the details. The accountant decides whether the rate is right and the document can be confirmed.</p>
+            <button class="inline-link inline-button" type="button" data-show-correction><span data-i18n="l.step2Link">Check the VAT example</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
           </article>
           <article class="process-panel" data-panel="2" hidden>
             <div class="panel-symbol"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
-            <span class="panel-kicker">ШАГ 03 · ВЫГРУЗКА</span>
-            <h3>Подтвердите и сохраните CSV</h3>
-            <p>В выгрузку идут только подтверждённые записи. CSV открывается в Excel; импорт в 1С зависит от конфигурации и в демо не подключён.</p>
-            <a class="inline-link" href="review.html#export">Посмотреть выгрузку <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <span class="panel-kicker" data-i18n="l.step3Kicker">STEP 03 · EXPORT</span>
+            <h3 data-i18n="l.step3H3">Confirm and save the CSV</h3>
+            <p data-i18n="l.step3Text">Only confirmed records are exported. The CSV opens in Excel; import into 1C depends on the configuration and is not connected in the demo.</p>
+            <a class="inline-link" href="review.html#export"><span data-i18n="l.step3Link">See the export</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </article>
           <div class="step-progress" aria-hidden="true"><span></span></div>
         </div>
         <div class="process-side">
-          <div class="side-topline"><span>ПРОВЕРКА ПЕРЕД ПОДТВЕРЖДЕНИЕМ</span><span class="side-live"><i></i> ВИДНО</span></div>
-          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>ИНН · формат</b><small>10 цифр</small></div><span class="check-state">совпадает</span></div>
-          <div class="side-check"><span class="check-sign" id="side-vat-sign"><svg class="icon" aria-hidden="true"><use id="side-vat-icon" href="#i-eye"></use></svg></span><div><b>НДС · арифметика</b><small id="side-vat-note">Ожидается 3 784 ₽</small></div><span class="check-state is-review" id="side-vat-state">сверить</span></div>
-          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>Сумма · итог</b><small>база + НДС</small></div><span class="check-state">проверено</span></div>
-          <div class="side-manual"><span class="manual-box" id="manual-box"></span><span id="manual-state">Решение за бухгалтером</span></div>
-          <button class="correction-button" id="side-correction" type="button">Показать, что произойдёт при исправлении <span aria-hidden="true">↗</span></button>
+          <div class="side-topline"><span data-i18n="l.sideTop">CHECK BEFORE CONFIRMING</span><span class="side-live"><i></i> <span data-i18n="l.sideLive">VISIBLE</span></span></div>
+          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b data-i18n="l.sideInn">TIN · format</b><small data-i18n="l.sideInnNote">10 digits</small></div><span class="check-state" data-i18n="l.sideMatch">matches</span></div>
+          <div class="side-check"><span class="check-sign" id="side-vat-sign"><svg class="icon" aria-hidden="true"><use id="side-vat-icon" href="#i-eye"></use></svg></span><div><b data-i18n="l.sideVat">VAT · arithmetic</b><small id="side-vat-note">Expected 3,784 ₽</small></div><span class="check-state is-review" id="side-vat-state">check</span></div>
+          <div class="side-check"><span class="check-sign is-done"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b data-i18n="l.sideSum">Amount · total</b><small data-i18n="l.sideSumNote">base + VAT</small></div><span class="check-state" data-i18n="l.sideChecked">checked</span></div>
+          <div class="side-manual"><span class="manual-box" id="manual-box"></span><span id="manual-state">The decision is the accountant's</span></div>
+          <button class="correction-button" id="side-correction" type="button">Show what happens when it is fixed ↗</button>
         </div>
       </div>
     </section>
@@ -159,55 +165,55 @@
     <section class="audience-section" id="audience">
       <div class="section-wrap audience-layout">
         <div class="section-intro audience-intro">
-          <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> Для ежедневной рутины</div>
-          <h2>Сделано вокруг<br><em>работы бухгалтера.</em></h2>
-          <p>Первая гипотеза — внешний экран проверки для специалистов, которые ведут документы нескольких компаний.</p>
+          <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> <span data-i18n="l.audienceEyebrow">For the daily routine</span></div>
+          <h2 data-i18n-html="l.audienceH2">Built around<br><em>the accountant's work.</em></h2>
+          <p data-i18n="l.audienceIntro">The first hypothesis is an external review screen for specialists who keep documents for several companies.</p>
         </div>
         <div class="audience-cards">
-          <article class="audience-card"><span class="audience-index">A / 01</span><h3>Бухгалтер на аутсорсе</h3><p>Разбирает первичку разных клиентов и хочет быстро замечать спорные суммы до переноса данных.</p><span class="audience-arrow">↗</span></article>
-          <article class="audience-card"><span class="audience-index">A / 02</span><h3>Небольшое бюро</h3><p>Ищет общий понятный порядок проверки, в котором видно оригинал, статус и подтверждённые записи.</p><span class="audience-arrow">↗</span></article>
+          <article class="audience-card"><span class="audience-index">A / 01</span><h3 data-i18n="l.aud1H3">Outsourced accountant</h3><p data-i18n="l.aud1Text">Sorts primary documents for different clients and wants to spot questionable amounts quickly, before transferring the data.</p><span class="audience-arrow">↗</span></article>
+          <article class="audience-card"><span class="audience-index">A / 02</span><h3 data-i18n="l.aud2H3">Small accounting firm</h3><p data-i18n="l.aud2Text">Looks for one clear review routine where the original, the status and the confirmed records are all visible.</p><span class="audience-arrow">↗</span></article>
         </div>
       </div>
     </section>
 
     <section class="pilot-section section-wrap" id="pilot">
       <div class="pilot-copy">
-        <div class="eyebrow"><span class="eyebrow-mark"></span> Сначала доказать пользу</div>
-        <h2>Следующий шаг —<br><em>100 документов.</em></h2>
-        <p>Проверить, помогает ли такой экран быстрее разбирать реальные документы и не пропускает ли критичные расхождения.</p>
-        <a class="button button-dark" href="review.html">Посмотреть демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> <span data-i18n="l.pilotEyebrow">Prove the value first</span></div>
+        <h2 data-i18n-html="l.pilotH2">The next step —<br><em>100 documents.</em></h2>
+        <p data-i18n="l.pilotText">Check whether this screen helps process real documents faster and does not miss critical mismatches.</p>
+        <a class="button button-dark" href="review.html"><span data-i18n="l.pilotCta">See the demo</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       </div>
       <div class="pilot-details">
-        <div class="pilot-metric"><span class="metric-index">01</span><div><b>Точность полей</b><p>Номер, дата, ИНН, сумма и НДС — отдельно, до и после проверки.</p></div></div>
-        <div class="pilot-metric"><span class="metric-index">02</span><div><b>Время бухгалтера</b><p>Сравнить ручной ввод и проверку с оригиналом рядом.</p></div></div>
-        <div class="pilot-metric"><span class="metric-index">03</span><div><b>Безопасность ошибок</b><p>Зафиксировать, какие опасные расхождения заметны, а какие экран пропускает.</p></div></div>
+        <div class="pilot-metric"><span class="metric-index">01</span><div><b data-i18n="l.metric1H">Field accuracy</b><p data-i18n="l.metric1Text">Number, date, TIN, amount and VAT — separately, before and after review.</p></div></div>
+        <div class="pilot-metric"><span class="metric-index">02</span><div><b data-i18n="l.metric2H">Accountant's time</b><p data-i18n="l.metric2Text">Compare manual entry with review next to the original.</p></div></div>
+        <div class="pilot-metric"><span class="metric-index">03</span><div><b data-i18n="l.metric3H">Error safety</b><p data-i18n="l.metric3Text">Record which dangerous mismatches are visible and which the screen misses.</p></div></div>
         <div class="pricing-hypothesis">
-          <div class="price-heading"><span>МОДЕЛЬ ОПЛАТЫ · ГИПОТЕЗА</span><span class="unvalidated">ЕЩЁ НЕ ПРОВЕРЕНА</span></div>
-          <div class="price-switch" role="group" aria-label="Гипотеза тарифа">
-            <button type="button" data-price="user" aria-pressed="true">За пользователя</button>
-            <button type="button" data-price="document" aria-pressed="false">За документ</button>
+          <div class="price-heading"><span data-i18n="l.priceHeading">PRICING MODEL · HYPOTHESIS</span><span class="unvalidated" data-i18n="l.priceUnvalidated">NOT VALIDATED YET</span></div>
+          <div class="price-switch" role="group" aria-label="Pricing hypothesis" data-i18n-aria="l.priceAria">
+            <button type="button" data-price="user" aria-pressed="true" data-i18n="l.priceByUser">Per user</button>
+            <button type="button" data-price="document" aria-pressed="false" data-i18n="l.priceByDoc">Per document</button>
           </div>
-          <div class="price-value" id="price-value">$20–80 <small>/ пользователь в месяц</small></div>
-          <p id="price-note">Диапазон из идеи. Готовность платить проверим после пилота.</p>
+          <div class="price-value" id="price-value">$20–80 <small>/ user per month</small></div>
+          <p id="price-note">A range from the idea. Willingness to pay will be checked after the pilot.</p>
         </div>
       </div>
     </section>
 
     <section class="truth-section section-wrap">
-      <div class="truth-heading"><div class="eyebrow"><span class="eyebrow-mark"></span> Что уже работает</div><h2>Демо честно показывает границы.</h2></div>
+      <div class="truth-heading"><div class="eyebrow"><span class="eyebrow-mark"></span> <span data-i18n="l.truthEyebrow">What already works</span></div><h2 data-i18n="l.truthH2">The demo is honest about its limits.</h2></div>
       <div class="truth-grid">
-        <div class="truth-item"><span class="truth-icon is-ready"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b>Есть в демо</b><p>Редактирование полей, арифметика суммы и НДС, ручное подтверждение и CSV для Excel.</p></div></div>
-        <div class="truth-item"><span class="truth-icon is-next">↗</span><div><b>Нужно подключить отдельно</b><p>Распознавание OCR, проверку ИНН по реестрам и обмен с конкретной конфигурацией 1С.</p></div></div>
-        <div class="truth-item"><span class="truth-icon is-note">i</span><div><b>Ставку проверяет человек</b><p>Демо проверяет арифметику по выбранному проценту, но не определяет право на ставку или льготу.</p></div></div>
+        <div class="truth-item"><span class="truth-icon is-ready"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><b data-i18n="l.truth1H">In the demo</b><p data-i18n="l.truth1Text">Field editing, amount and VAT arithmetic, manual confirmation and a CSV for Excel.</p></div></div>
+        <div class="truth-item"><span class="truth-icon is-next">↗</span><div><b data-i18n="l.truth2H">To connect separately</b><p data-i18n="l.truth2Text">OCR recognition, TIN checks against registries and exchange with a specific 1C configuration.</p></div></div>
+        <div class="truth-item"><span class="truth-icon is-note">i</span><div><b data-i18n="l.truth3H">A human checks the rate</b><p data-i18n="l.truth3Text">The demo checks arithmetic at the chosen percentage, but does not determine the right to a rate or a benefit.</p></div></div>
       </div>
-      <details class="faq-item"><summary>Что происходит с файлом, который я добавляю в демо?</summary><p>Файл остаётся только в памяти текущей вкладки и не отправляется на сервер или в сервис распознавания. При перезагрузке страницы изменения сбрасываются.</p></details>
+      <details class="faq-item"><summary data-i18n="l.faqQ">What happens to a file I add to the demo?</summary><p data-i18n="l.faqA">The file stays only in the memory of the current tab and is not sent to a server or a recognition service. Reloading the page resets the changes.</p></details>
     </section>
 
     <section class="closing-cta">
-      <div class="closing-inner section-wrap"><span class="closing-orbit" aria-hidden="true"></span><div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> Посмотрите на процессе</div><h2>Попробуйте пройти<br><em>проверку сами.</em></h2><p>В демо уже есть учебные счета, акты и накладные — исправьте замечание и скачайте CSV.</p><a class="button button-lime" href="review.html">Открыть рабочий экран <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      <div class="closing-inner section-wrap"><span class="closing-orbit" aria-hidden="true"></span><div class="eyebrow eyebrow-on-dark"><span class="eyebrow-mark"></span> <span data-i18n="l.closingEyebrow">See the process</span></div><h2 data-i18n-html="l.closingH2">Try the review<br><em>yourself.</em></h2><p data-i18n="l.closingText">The demo already has training invoices, acts and waybills — fix a finding and download the CSV.</p><a class="button button-lime" href="review.html"><span data-i18n="l.closingCta">Open the workspace</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
     </section>
   </main>
 
-  <footer class="site-footer section-wrap"><a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">A</span><span>Adil</span></a><span>Разбор первичных документов для бухгалтеров</span><a href="review.html">Рабочее демо <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></footer>
+  <footer class="site-footer section-wrap"><a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">A</span><span>Adil</span></a><span data-i18n="l.footerText">Primary document review for accountants</span><a href="review.html"><span data-i18n="l.footerDemo">Working demo</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="https://adillab.is-a.dev/" data-i18n="l.footerPortfolio">Adil — portfolio</a></footer>
 </body>
 </html>
