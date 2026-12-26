@@ -1,45 +1,73 @@
 (function () {
   "use strict";
 
-  var moneyFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var t = function (key, vars) { return window.I18N ? window.I18N.t(key, vars) : key; };
+  var lang = function () { return window.I18N ? window.I18N.lang : "en"; };
+  var loc = function (value) {
+    return value && typeof value === "object" ? (value[lang()] || value.en || "") : value;
+  };
+  var TYPE_LABELS = { invoice: "r.typeInvoice", "vat-invoice": "r.typeVatInvoice", waybill: "r.typeWaybill", act: "r.typeAct", upd: "r.typeUpd" };
+  var typeLabel = function (type) { return TYPE_LABELS[type] ? t(TYPE_LABELS[type]) : type; };
+  var moneyFormat = function () {
+    return new Intl.NumberFormat(lang() === "ru" ? "ru-RU" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
   var documents = [
     {
-      id: "sf-284", status: "review", manualChecked: false, fileName: "СФ-284_Маяк.pdf",
-      data: { type: "Счёт-фактура", number: "СФ-284", date: "2026-12-02", supplier: "ООО «Маяк Снаб»", inn: "7712345678", kpp: "771201001", base: "17200.00", rate: "22", vat: "3200.00", total: "20400.00" },
-      source: { type: "Счёт-фактура", number: "СФ-284", date: "2026-12-02", supplier: "ООО «Маяк Снаб»", inn: "7712345678", kpp: "771201001", base: 17200, rate: 22, vat: 3200, total: 20400 },
-      items: [{ name: "Услуги хранения", unit: "мес.", quantity: 10, price: 1400 }, { name: "Доставка", unit: "усл.", quantity: 1, price: 3200 }]
+      id: "sf-284", status: "review", manualChecked: false,
+      fileName: { en: "SF-284_Mayak.pdf", ru: "СФ-284_Маяк.pdf" },
+      data: { type: "vat-invoice", number: { en: "SF-284", ru: "СФ-284" }, date: "2026-12-02", supplier: { en: "Mayak Snab LLC", ru: "ООО «Маяк Снаб»" }, inn: "7712345678", kpp: "771201001", base: "17200.00", rate: "22", vat: "3200.00", total: "20400.00" },
+      source: { type: "vat-invoice", number: { en: "SF-284", ru: "СФ-284" }, date: "2026-12-02", supplier: { en: "Mayak Snab LLC", ru: "ООО «Маяк Снаб»" }, inn: "7712345678", kpp: "771201001", base: 17200, rate: 22, vat: 3200, total: 20400 },
+      items: [
+        { name: { en: "Storage services", ru: "Услуги хранения" }, unit: { en: "mo.", ru: "мес." }, quantity: 10, price: 1400 },
+        { name: { en: "Delivery", ru: "Доставка" }, unit: { en: "service", ru: "усл." }, quantity: 1, price: 3200 }
+      ]
     },
     {
-      id: "act-109", status: "review", manualChecked: false, fileName: "Акт-109_Вектор.pdf",
-      data: { type: "Акт", number: "АКТ-109", date: "2026-12-01", supplier: "ООО «Вектор»", inn: "7708123456", kpp: "770801001", base: "38000.00", rate: "22", vat: "8360.00", total: "46360.00" },
-      source: { type: "Акт", number: "АКТ-109", date: "2026-12-01", supplier: "ООО «Вектор»", inn: "7708123456", kpp: "770801001", base: 38000, rate: 22, vat: 8360, total: 46360 },
-      items: [{ name: "Бухгалтерское сопровождение", unit: "мес.", quantity: 1, price: 38000 }]
+      id: "act-109", status: "review", manualChecked: false,
+      fileName: { en: "Act-109_Vector.pdf", ru: "Акт-109_Вектор.pdf" },
+      data: { type: "act", number: { en: "ACT-109", ru: "АКТ-109" }, date: "2026-12-01", supplier: { en: "Vector LLC", ru: "ООО «Вектор»" }, inn: "7708123456", kpp: "770801001", base: "38000.00", rate: "22", vat: "8360.00", total: "46360.00" },
+      source: { type: "act", number: { en: "ACT-109", ru: "АКТ-109" }, date: "2026-12-01", supplier: { en: "Vector LLC", ru: "ООО «Вектор»" }, inn: "7708123456", kpp: "770801001", base: 38000, rate: 22, vat: 8360, total: 46360 },
+      items: [{ name: { en: "Accounting support", ru: "Бухгалтерское сопровождение" }, unit: { en: "mo.", ru: "мес." }, quantity: 1, price: 38000 }]
     },
     {
-      id: "upd-842", status: "approved", manualChecked: true, fileName: "УПД-842_Север.pdf",
-      data: { type: "УПД", number: "19/842", date: "2026-11-30", supplier: "ООО «Север»", inn: "7805123456", kpp: "780501001", base: "24800.00", rate: "22", vat: "5456.00", total: "30256.00" },
-      source: { type: "УПД", number: "19/842", date: "2026-11-30", supplier: "ООО «Север»", inn: "7805123456", kpp: "780501001", base: 24800, rate: 22, vat: 5456, total: 30256 },
-      items: [{ name: "Комплектующие", unit: "компл.", quantity: 4, price: 6200 }]
+      id: "upd-842", status: "approved", manualChecked: true,
+      fileName: { en: "UTD-842_Sever.pdf", ru: "УПД-842_Север.pdf" },
+      data: { type: "upd", number: "19/842", date: "2026-11-30", supplier: { en: "Sever LLC", ru: "ООО «Север»" }, inn: "7805123456", kpp: "780501001", base: "24800.00", rate: "22", vat: "5456.00", total: "30256.00" },
+      source: { type: "upd", number: "19/842", date: "2026-11-30", supplier: { en: "Sever LLC", ru: "ООО «Север»" }, inn: "7805123456", kpp: "780501001", base: 24800, rate: 22, vat: 5456, total: 30256 },
+      items: [{ name: { en: "Components", ru: "Комплектующие" }, unit: { en: "set", ru: "компл." }, quantity: 4, price: 6200 }]
     },
     {
-      id: "waybill-771", status: "approved", manualChecked: true, fileName: "ТН-771_Логистика.pdf",
-      data: { type: "Накладная", number: "ТН-771", date: "2026-11-28", supplier: "ООО «Логистика Плюс»", inn: "7725123456", kpp: "772501001", base: "12500.00", rate: "22", vat: "2750.00", total: "15250.00" },
-      source: { type: "Накладная", number: "ТН-771", date: "2026-11-28", supplier: "ООО «Логистика Плюс»", inn: "7725123456", kpp: "772501001", base: 12500, rate: 22, vat: 2750, total: 15250 },
-      items: [{ name: "Комплектация и доставка", unit: "усл.", quantity: 1, price: 12500 }]
+      id: "waybill-771", status: "approved", manualChecked: true,
+      fileName: { en: "WB-771_Logistika.pdf", ru: "ТН-771_Логистика.pdf" },
+      data: { type: "waybill", number: { en: "WB-771", ru: "ТН-771" }, date: "2026-11-28", supplier: { en: "Logistika Plus LLC", ru: "ООО «Логистика Плюс»" }, inn: "7725123456", kpp: "772501001", base: "12500.00", rate: "22", vat: "2750.00", total: "15250.00" },
+      source: { type: "waybill", number: { en: "WB-771", ru: "ТН-771" }, date: "2026-11-28", supplier: { en: "Logistika Plus LLC", ru: "ООО «Логистика Плюс»" }, inn: "7725123456", kpp: "772501001", base: 12500, rate: 22, vat: 2750, total: 15250 },
+      items: [{ name: { en: "Picking and delivery", ru: "Комплектация и доставка" }, unit: { en: "service", ru: "усл." }, quantity: 1, price: 12500 }]
     },
     {
-      id: "invoice-399", status: "review", manualChecked: false, fileName: "Счёт-399_Волна.pdf",
-      data: { type: "Счёт", number: "399", date: "2026-11-27", supplier: "ООО «Волна»", inn: "", kpp: "770401001", base: "9800.00", rate: "22", vat: "2156.00", total: "11956.00" },
-      source: { type: "Счёт", number: "399", date: "2026-11-27", supplier: "ООО «Волна»", inn: "", kpp: "770401001", base: 9800, rate: 22, vat: 2156, total: 11956 },
-      items: [{ name: "Офисные материалы", unit: "компл.", quantity: 1, price: 9800 }]
+      id: "invoice-399", status: "review", manualChecked: false,
+      fileName: { en: "Invoice-399_Volna.pdf", ru: "Счёт-399_Волна.pdf" },
+      data: { type: "invoice", number: "399", date: "2026-11-27", supplier: { en: "Volna LLC", ru: "ООО «Волна»" }, inn: "", kpp: "770401001", base: "9800.00", rate: "22", vat: "2156.00", total: "11956.00" },
+      source: { type: "invoice", number: "399", date: "2026-11-27", supplier: { en: "Volna LLC", ru: "ООО «Волна»" }, inn: "", kpp: "770401001", base: 9800, rate: 22, vat: 2156, total: 11956 },
+      items: [{ name: { en: "Office supplies", ru: "Офисные материалы" }, unit: { en: "set", ru: "компл." }, quantity: 1, price: 9800 }]
     },
     {
-      id: "act-056", status: "approved", manualChecked: true, fileName: "Акт-56_Маяк.pdf",
-      data: { type: "Акт", number: "АКТ-56", date: "2026-11-26", supplier: "ООО «Маяк Снаб»", inn: "7712345678", kpp: "771201001", base: "35000.00", rate: "22", vat: "7700.00", total: "42700.00" },
-      source: { type: "Акт", number: "АКТ-56", date: "2026-11-26", supplier: "ООО «Маяк Снаб»", inn: "7712345678", kpp: "771201001", base: 35000, rate: 22, vat: 7700, total: 42700 },
-      items: [{ name: "Техническое обслуживание", unit: "мес.", quantity: 1, price: 35000 }]
+      id: "act-056", status: "approved", manualChecked: true,
+      fileName: { en: "Act-56_Mayak.pdf", ru: "Акт-56_Маяк.pdf" },
+      data: { type: "act", number: { en: "ACT-56", ru: "АКТ-56" }, date: "2026-11-26", supplier: { en: "Mayak Snab LLC", ru: "ООО «Маяк Снаб»" }, inn: "7712345678", kpp: "771201001", base: "35000.00", rate: "22", vat: "7700.00", total: "42700.00" },
+      source: { type: "act", number: { en: "ACT-56", ru: "АКТ-56" }, date: "2026-11-26", supplier: { en: "Mayak Snab LLC", ru: "ООО «Маяк Снаб»" }, inn: "7712345678", kpp: "771201001", base: 35000, rate: 22, vat: 7700, total: 42700 },
+      items: [{ name: { en: "Maintenance", ru: "Техническое обслуживание" }, unit: { en: "mo.", ru: "мес." }, quantity: 1, price: 35000 }]
     }
   ];
+  /* Editable fields hold plain strings; localized defaults are resolved for the
+     current language and re-resolved on switch unless the user edited them. */
+  documents.forEach(function (doc) {
+    ["number", "supplier"].forEach(function (field) {
+      if (doc.data[field] && typeof doc.data[field] === "object") {
+        doc.data[field + "Default"] = doc.data[field];
+        doc.data[field] = loc(doc.data[field]);
+      }
+    });
+  });
 
   var selectedId = documents[0].id;
   var activeFilter = "all";
@@ -56,7 +84,7 @@
     return Number(String(value).replace(/\s/g, "").replace(",", "."));
   };
   var money = function (value) {
-    return Number.isFinite(Number(value)) ? moneyFormat.format(Number(value)) : "—";
+    return Number.isFinite(Number(value)) ? moneyFormat().format(Number(value)) : "—";
   };
   var moneyDifference = function (value, expected) {
     return Math.round((value - expected) * 100) / 100;
@@ -110,22 +138,22 @@
 
   function statusMarkup(doc) {
     if (doc.status === "approved") {
-      return '<span class="doc-status is-approved"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>Подтверждён</span>';
+      return '<span class="doc-status is-approved"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>' + t("d.statusApproved") + '</span>';
     }
-    return '<span class="doc-status is-review"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>' + (doc.localFile ? "Заполнить" : "Проверить") + '</span>';
+    return '<span class="doc-status is-review"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>' + (doc.localFile ? t("d.statusFill") : t("d.statusReview")) + '</span>';
   }
 
   function updateCounts() {
     var reviewCount = documents.filter(function (doc) { return doc.status !== "approved"; }).length;
     var approvedCount = documents.filter(function (doc) { return doc.status === "approved"; }).length;
-    $("#queue-meta").textContent = documents.length + " документов · " + reviewCount + " требуют проверки";
+    $("#queue-meta").textContent = t("d.queueMeta", { total: documents.length, review: reviewCount });
     $("#nav-review-count").textContent = String(reviewCount);
     $("#nav-export-count").textContent = String(approvedCount);
     $("#ready-count").textContent = String(approvedCount);
     $("#filter-all-count").textContent = String(documents.length);
     $("#filter-review-count").textContent = String(reviewCount);
     $("#filter-approved-count").textContent = String(approvedCount);
-    $("#export-count").textContent = approvedCount + (approvedCount === 1 ? " документ" : approvedCount > 1 && approvedCount < 5 ? " документа" : " документов");
+    $("#export-count").textContent = t(approvedCount === 1 ? "d.exportCountOne" : approvedCount > 1 && approvedCount < 5 ? "d.exportCountFew" : "d.exportCountMany", { n: approvedCount });
     $("#export-top").disabled = approvedCount === 0;
     $("#export-bottom").disabled = approvedCount === 0;
   }
@@ -136,18 +164,18 @@
       return activeFilter === "all" || (activeFilter === "review" && doc.status !== "approved") || (activeFilter === "approved" && doc.status === "approved");
     });
     if (!visible.length) {
-      list.innerHTML = '<li class="queue-empty">В этой очереди пока нет документов.</li>';
+      list.innerHTML = '<li class="queue-empty">' + t("d.queueEmpty") + '</li>';
       return;
     }
     list.innerHTML = visible.map(function (doc) {
       var isSelected = doc.id === selectedId;
-      var label = doc.data.type || "Новый документ";
-      var number = doc.data.number ? "№ " + doc.data.number : "Номер не указан";
-      var date = doc.data.date ? dateText(doc.data.date) : "Дата не указана";
+      var label = doc.data.type ? (doc.data.type === "upd" && lang() === "en" ? "UTD" : typeLabel(doc.data.type)) : t("d.newDoc");
+      var number = doc.data.number ? t("d.numberPrefix") + doc.data.number : t("d.noNumber");
+      var date = doc.data.date ? dateText(doc.data.date) : t("d.noDate");
       var amount = doc.data.total ? money(numberValue(doc.data.total)) + " ₽" : "—";
       return '<li><button class="doc-row" type="button" data-doc-id="' + escapeHtml(doc.id) + '" aria-current="' + String(isSelected) + '">' +
         '<span class="doc-row-top"><span class="doc-kind">' + escapeHtml(label) + '</span>' + statusMarkup(doc) + '</span>' +
-        '<strong class="doc-vendor">' + escapeHtml(doc.data.supplier || doc.fileName || "Новый документ") + '</strong>' +
+        '<strong class="doc-vendor">' + escapeHtml(doc.data.supplier || loc(doc.fileName) || t("d.newDoc")) + '</strong>' +
         '<span class="doc-row-bottom"><span class="doc-meta">' + escapeHtml(number) + ' · ' + escapeHtml(date) + '</span><span class="doc-total">' + escapeHtml(amount) + '</span></span>' +
         '</button></li>';
     }).join("");
@@ -155,20 +183,20 @@
 
   function renderPreview(doc) {
     var stage = $("#document-preview");
-    $("#source-caption").textContent = doc.localFile ? doc.fileName + " · локальный файл" : doc.fileName + " · учебный образец";
-    $("#source-tag").textContent = doc.localFile ? "ЛОКАЛЬНЫЙ ФАЙЛ" : "ОБРАЗЕЦ";
+    $("#source-caption").textContent = loc(doc.fileName) + " · " + (doc.localFile ? t("d.localFile") : t("d.trainingSample"));
+    $("#source-tag").textContent = doc.localFile ? t("d.tagLocal") : t("d.tagSample");
     if (doc.localFile && doc.localUrl) {
       var fileView = document.createElement("div");
       fileView.className = "uploaded-file";
       if (doc.localFile.type === "application/pdf") {
         var frame = document.createElement("iframe");
         frame.src = doc.localUrl;
-        frame.title = "Локальный просмотр " + doc.fileName;
+        frame.title = t("d.frameTitle") + doc.fileName;
         fileView.appendChild(frame);
       } else if (doc.localFile.type.indexOf("image/") === 0) {
         var image = document.createElement("img");
         image.src = doc.localUrl;
-        image.alt = "Загруженное изображение " + doc.fileName;
+        image.alt = t("d.imgAlt") + doc.fileName;
         fileView.appendChild(image);
       } else {
         var fileIcon = document.createElement("span");
@@ -177,7 +205,7 @@
         fileView.appendChild(fileIcon);
       }
       var note = document.createElement("p");
-      note.textContent = "Файл открыт только в этой вкладке. OCR не подключён, заполните поля вручную.";
+      note.textContent = t("d.localNote");
       fileView.appendChild(note);
       stage.replaceChildren(fileView);
       return;
@@ -186,23 +214,23 @@
     var source = doc.source;
     var rows = (doc.items || []).map(function (item, index) {
       var amount = item.quantity * item.price;
-      return "<tr><td>" + (index + 1) + "</td><td>" + escapeHtml(item.name) + "</td><td>" + escapeHtml(item.unit) +
+      return "<tr><td>" + (index + 1) + "</td><td>" + escapeHtml(loc(item.name)) + "</td><td>" + escapeHtml(loc(item.unit)) +
         "</td><td>" + escapeHtml(item.quantity) + "</td><td>" + money(item.price) + "</td><td>" + money(amount) + "</td></tr>";
     }).join("");
-    if (!rows) rows = '<tr><td colspan="6">Позиции не распознаны</td></tr>';
-    stage.innerHTML = '<article class="invoice-paper" aria-label="Учебный оригинал документа">' +
-      '<div class="paper-top"><strong class="paper-brand">ADIL · УЧЕБНЫЙ ОБРАЗЕЦ</strong><span class="paper-stamp">ДЕМО</span></div>' +
-      '<h3 class="paper-title">' + escapeHtml(source.type) + ' № ' + escapeHtml(source.number || "—") + '</h3>' +
-      '<p class="paper-subtitle">от ' + escapeHtml(dateText(source.date)) + '</p>' +
-      '<div class="paper-party"><div><span>Поставщик</span><strong>' + escapeHtml(source.supplier || "Не указан") + '</strong></div>' +
-      '<div><span>ИНН / КПП</span><strong>' + escapeHtml(source.inn || "—") + ' / ' + escapeHtml(source.kpp || "—") + '</strong></div>' +
-      '<div><span>Покупатель</span><strong>ООО «Бюро Пример»</strong></div><div><span>Валюта</span><strong>Российский рубль</strong></div></div>' +
-      '<table class="paper-table"><thead><tr><th>№</th><th>Наименование</th><th>Ед.</th><th>Кол.</th><th>Цена</th><th>Сумма</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="paper-totals"><div class="paper-total-row"><span>Без НДС</span><strong>' + money(source.base) + ' ₽</strong></div>' +
-      '<div class="paper-total-row"><span>НДС ' + escapeHtml(source.rate) + '%</span><strong>' + money(source.vat) + ' ₽</strong></div>' +
-      '<div class="paper-total-row paper-total-final"><span>Итого</span><strong>' + money(source.total) + ' ₽</strong></div></div>' +
-      '<div class="paper-signature"><span>Руководитель</span><span>Бухгалтер</span></div>' +
-      '<p class="paper-foot">Учебные реквизиты. Макет не является первичным документом.</p></article>';
+    if (!rows) rows = '<tr><td colspan="6">' + t("d.noItems") + '</td></tr>';
+    stage.innerHTML = '<article class="invoice-paper" aria-label="' + t("d.paperAria") + '">' +
+      '<div class="paper-top"><strong class="paper-brand">' + t("d.paperBrand") + '</strong><span class="paper-stamp">' + t("d.paperStamp") + '</span></div>' +
+      '<h3 class="paper-title">' + escapeHtml(typeLabel(source.type)) + ' ' + t("d.numberPrefix") + escapeHtml(loc(source.number) || "—") + '</h3>' +
+      '<p class="paper-subtitle">' + t("d.paperFrom") + escapeHtml(dateText(source.date)) + '</p>' +
+      '<div class="paper-party"><div><span>' + t("d.paperSupplier") + '</span><strong>' + escapeHtml(loc(source.supplier) || t("d.paperNotSet")) + '</strong></div>' +
+      '<div><span>' + t("d.paperInnKpp") + '</span><strong>' + escapeHtml(source.inn || "—") + ' / ' + escapeHtml(source.kpp || "—") + '</strong></div>' +
+      '<div><span>' + t("d.paperBuyer") + '</span><strong>' + t("d.paperBuyerName") + '</strong></div><div><span>' + t("d.paperCurrency") + '</span><strong>' + t("d.paperCurrencyName") + '</strong></div></div>' +
+      '<table class="paper-table"><thead><tr><th>' + t("d.numberPrefix").trim() + '</th><th>' + t("d.colName") + '</th><th>' + t("d.colUnit") + '</th><th>' + t("d.colQty") + '</th><th>' + t("d.colPrice") + '</th><th>' + t("d.colAmount") + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="paper-totals"><div class="paper-total-row"><span>' + t("d.paperBase") + '</span><strong>' + money(source.base) + ' ₽</strong></div>' +
+      '<div class="paper-total-row"><span>' + t("d.paperVat") + ' ' + escapeHtml(source.rate) + '%</span><strong>' + money(source.vat) + ' ₽</strong></div>' +
+      '<div class="paper-total-row paper-total-final"><span>' + t("d.paperTotal") + '</span><strong>' + money(source.total) + ' ₽</strong></div></div>' +
+      '<div class="paper-signature"><span>' + t("d.paperDirector") + '</span><span>' + t("d.paperAccountant") + '</span></div>' +
+      '<p class="paper-foot">' + t("d.paperFoot") + '</p></article>';
   }
 
   function setFieldError(id, invalid) {
@@ -217,11 +245,11 @@
     var base = numberValue(doc.data.base);
     var rate = numberValue(doc.data.rate);
     var rows = [
-      { ok: state.requiredValid, text: state.requiredValid ? "Вид, номер, дата и контрагент заполнены" : "Заполните вид, номер, дату и контрагента" },
-      { ok: state.innValid, text: state.innValid ? "ИНН: формат " + String(doc.data.inn).trim().length + " цифр" : "ИНН: нужно указать 10 или 12 цифр" },
-      { ok: state.sumValid, text: state.sumValid ? "Сумма без НДС + НДС = Итого" : state.amountsPresent ? "Итого отличается от суммы полей на " + money(Math.abs(state.sumDifference)) + " ₽" : "Заполните суммы для арифметической проверки" },
-      { ok: state.vatValid, text: state.vatValid ? "НДС " + rate + "% рассчитан от суммы без НДС" : state.amountsPresent ? "НДС по ставке " + rate + "%: ожидалось " + money(state.expectedVat) + " ₽, указано " + money(numberValue(doc.data.vat)) + " ₽" : "Заполните ставку НДС и сумму" },
-      { ok: doc.manualChecked, text: doc.manualChecked ? "Сверка с оригиналом подтверждена вручную" : "Сверьте реквизиты и суммы с оригиналом" }
+      { ok: state.requiredValid, text: t(state.requiredValid ? "d.checkRequiredOk" : "d.checkRequiredBad") },
+      { ok: state.innValid, text: state.innValid ? t("d.checkInnOk", { n: String(doc.data.inn).trim().length }) : t("d.checkInnBad") },
+      { ok: state.sumValid, text: state.sumValid ? t("d.checkSumOk") : state.amountsPresent ? t("d.checkSumBad", { diff: money(Math.abs(state.sumDifference)) }) : t("d.checkSumEmpty") },
+      { ok: state.vatValid, text: state.vatValid ? t("d.checkVatOk", { rate: rate }) : state.amountsPresent ? t("d.checkVatBad", { rate: rate, expected: money(state.expectedVat), actual: money(numberValue(doc.data.vat)) }) : t("d.checkVatEmpty") },
+      { ok: doc.manualChecked, text: t(doc.manualChecked ? "d.checkManualOk" : "d.checkManualBad") }
     ];
     $("#checks-list").innerHTML = rows.map(function (row) {
       var icon = row.ok ? "i-check-circle" : "i-alert";
@@ -237,12 +265,12 @@
     setFieldError("field-total", !Number.isFinite(numberValue(doc.data.total)) || numberValue(doc.data.total) < 0 || !state.sumValid);
 
     var issueCount = rows.filter(function (row) { return !row.ok; }).length;
-    $("#check-summary").textContent = doc.status === "approved" ? "Подтверждён" : issueCount ? issueCount + " замеч." : "Можно подтвердить";
+    $("#check-summary").textContent = doc.status === "approved" ? t("d.summaryApproved") : issueCount ? t("d.summaryIssues", { n: issueCount }) : t("d.summaryReady");
     $("#approve-button").disabled = !state.valid || doc.status === "approved";
     $("#manual-check").checked = doc.manualChecked;
     $("#approval-hint").textContent = doc.status === "approved"
-      ? "Документ подтверждён. После изменения потребуется повторная проверка."
-      : state.valid ? "Проверки пройдены. Подтвердите документ вручную." : "Исправьте замечания и сверьте поля вручную.";
+      ? t("d.hintApproved")
+      : state.valid ? t("d.hintValid") : t("d.hintInvalid");
   }
 
   function renderForm() {
@@ -271,7 +299,7 @@
   function nextPending() {
     var pending = documents.filter(function (doc) { return doc.status !== "approved"; });
     if (!pending.length) {
-      window.toast("Все документы из очереди подтверждены.");
+      window.toast(t("d.toastAllDone"));
       return;
     }
     var index = pending.findIndex(function (doc) { return doc.id === selectedId; });
@@ -289,16 +317,16 @@
   function exportCsv() {
     var approved = documents.filter(function (doc) { return doc.status === "approved"; });
     if (!approved.length) {
-      window.toast("Сначала подтвердите хотя бы один документ.");
+      window.toast(t("d.toastExportEmpty"));
       return;
     }
     var rows = [[
-      "Вид документа", "Номер", "Дата", "Контрагент", "ИНН", "КПП",
-      "Сумма без НДС", "Ставка НДС, %", "НДС", "Итого", "Валюта"
+      t("d.csvType"), t("d.csvNumber"), t("d.csvDate"), t("d.csvSupplier"), t("d.csvInn"), t("d.csvKpp"),
+      t("d.csvBase"), t("d.csvRate"), t("d.csvVat"), t("d.csvTotal"), t("d.csvCurrency")
     ]];
     approved.forEach(function (doc) {
       var item = doc.data;
-      rows.push([item.type, item.number, dateText(item.date), item.supplier, item.inn, item.kpp,
+      rows.push([typeLabel(item.type), item.number, dateText(item.date), item.supplier, item.inn, item.kpp,
         csvMoney(item.base), item.rate, csvMoney(item.vat), csvMoney(item.total), "RUB"]);
     });
     var csv = "\uFEFF" + rows.map(function (row) { return row.map(csvCell).join(";"); }).join("\r\n");
@@ -311,7 +339,7 @@
     link.click();
     link.remove();
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    window.toast("Скачан CSV: " + approved.length + " подтверждённых документов.");
+    window.toast(t("d.toastExported", { n: approved.length }));
   }
 
   function addLocalFiles(fileList) {
@@ -325,7 +353,7 @@
         localFile: file,
         localUrl: URL.createObjectURL(file),
         fileName: file.name,
-        data: { type: "Счёт", number: "", date: "", supplier: "", inn: "", kpp: "", base: "", rate: "22", vat: "", total: "" },
+        data: { type: "invoice", number: "", date: "", supplier: "", inn: "", kpp: "", base: "", rate: "22", vat: "", total: "" },
         source: null,
         items: []
       });
@@ -334,7 +362,7 @@
     activeFilter = "all";
     $$(".filter-chip").forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.filter === "all")); });
     renderAll();
-    window.toast("Файл открыт локально. Перенесите данные вручную, OCR в демо не подключён.");
+    window.toast(t("d.toastLocal"));
   }
 
   document.addEventListener("click", function (event) {
@@ -386,7 +414,7 @@
       renderAll();
       var pending = documents.find(function (item) { return item.status !== "approved"; });
       if (pending) selectDocument(pending.id);
-      else window.toast("Все документы проверены и готовы к выгрузке.");
+      else window.toast(t("d.toastAllReady"));
       return;
     }
     if (event.target.closest("#export-top, #export-bottom")) {
@@ -434,6 +462,18 @@
   });
   window.addEventListener("beforeunload", function () {
     documents.forEach(function (doc) { if (doc.localUrl) URL.revokeObjectURL(doc.localUrl); });
+  });
+
+  document.addEventListener("langchange", function () {
+    documents.forEach(function (doc) {
+      ["number", "supplier"].forEach(function (field) {
+        var def = doc.data[field + "Default"];
+        if (def && (doc.data[field] === def.en || doc.data[field] === def.ru)) {
+          doc.data[field] = loc(def);
+        }
+      });
+    });
+    renderAll();
   });
 
   renderAll();

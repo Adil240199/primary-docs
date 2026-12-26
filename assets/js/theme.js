@@ -14,7 +14,7 @@
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(theme === "dark"));
-      var label = theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему";
+      var label = window.I18N ? window.I18N.t(theme === "dark" ? "theme.toLight" : "theme.toDark") : (theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme");
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
       var use = btn.querySelector("[data-theme-icon] use, use[data-theme-icon]");
@@ -49,6 +49,8 @@
 
   // Follow the OS only while the user hasn't chosen explicitly.
   mql.addEventListener("change", function () { if (!stored()) apply(resolved()); });
+
+  document.addEventListener("langchange", function () { apply(resolved()); });
 
   apply(resolved());
 })();

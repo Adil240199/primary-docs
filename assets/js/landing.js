@@ -6,6 +6,11 @@
   var progress = document.querySelector(".step-progress span");
   var currentStep = 0;
   var corrected = false;
+  var priceByUser = true;
+  var t = function (key) { return window.I18N ? window.I18N.t(key) : key; };
+  var money = function (value) {
+    return new Intl.NumberFormat(window.I18N && window.I18N.lang === "ru" ? "ru-RU" : "en-US").format(value) + " ₽";
+  };
 
   function setStep(index) {
     currentStep = index;
@@ -22,24 +27,24 @@
     corrected = value;
     document.querySelector("#hero-match-card").classList.toggle("is-fixed", value);
     document.querySelector("#hero-state").classList.toggle("is-fixed", value);
-    document.querySelector("#hero-state").textContent = value ? "СВЕРЕНО ВРУЧНУЮ" : "НУЖНА ПРОВЕРКА";
-    document.querySelector("#hero-vat").textContent = value ? "3 784 ₽" : "3 200 ₽";
-    document.querySelector("#hero-total").textContent = value ? "20 984 ₽" : "20 400 ₽";
-    document.querySelector("#hero-match-kicker").textContent = value ? "Расчёт совпал" : "НДС не сходится";
-    document.querySelector("#hero-match-value").innerHTML = value ? '3 784 ₽ <small>после исправления</small>' : '3 200 ₽ <small>в документе</small>';
+    document.querySelector("#hero-state").textContent = t(value ? "l.heroStateFixed" : "l.heroStateReview");
+    document.querySelector("#hero-vat").textContent = money(value ? 3784 : 3200);
+    document.querySelector("#hero-total").textContent = money(value ? 20984 : 20400);
+    document.querySelector("#hero-match-kicker").textContent = t(value ? "l.matchKickerGood" : "l.matchKickerBad");
+    document.querySelector("#hero-match-value").innerHTML = t(value ? "l.matchValueGood" : "l.matchValueBad");
     document.querySelector("#hero-match-progress").style.width = value ? "100%" : "67%";
-    document.querySelector("#hero-expected").textContent = "3 784 ₽";
+    document.querySelector("#hero-expected").textContent = money(3784);
     document.querySelector("#hero-match-icon").setAttribute("href", value ? "#i-check" : "#i-eye");
     document.querySelector("#scenario-toggle").setAttribute("aria-pressed", String(value));
-    document.querySelector("#scenario-toggle").innerHTML = value ? 'Вернуть исходное расхождение <span aria-hidden="true">↗</span>' : 'Показать исправление <span aria-hidden="true">↗</span>';
+    document.querySelector("#scenario-toggle").innerHTML = t(value ? "l.undoFix" : "l.showFix") + ' <span aria-hidden="true">↗</span>';
     document.querySelector("#side-vat-sign").classList.toggle("is-done", value);
     document.querySelector("#side-vat-icon").setAttribute("href", value ? "#i-check" : "#i-eye");
-    document.querySelector("#side-vat-note").textContent = value ? "3 784 ₽ · совпадает" : "Ожидается 3 784 ₽";
-    document.querySelector("#side-vat-state").textContent = value ? "совпадает" : "сверить";
+    document.querySelector("#side-vat-note").textContent = t(value ? "l.sideVatNoteGood" : "l.sideVatNoteBad");
+    document.querySelector("#side-vat-state").textContent = t(value ? "l.sideVatStateGood" : "l.sideVatStateBad");
     document.querySelector("#side-vat-state").classList.toggle("is-review", !value);
     document.querySelector("#manual-box").parentElement.classList.toggle("is-done", value);
-    document.querySelector("#manual-state").textContent = value ? "Подтверждение всё ещё за бухгалтером" : "Решение за бухгалтером";
-    document.querySelector("#side-correction").textContent = value ? "Вернуть исходное расхождение ↗" : "Показать, что произойдёт при исправлении ↗";
+    document.querySelector("#manual-state").textContent = t(value ? "l.manualGood" : "l.manualBad");
+    document.querySelector("#side-correction").textContent = t(value ? "l.sideFixUndo" : "l.sideFixShow");
   }
 
   stepButtons.forEach(function (button) {
@@ -50,19 +55,23 @@
     if (button) button.addEventListener("click", function () { setCorrection(!corrected); });
   });
 
+  function renderPrice() {
+    document.querySelectorAll("[data-price]").forEach(function (item) {
+      item.setAttribute("aria-pressed", String((item.dataset.price === "user") === priceByUser));
+    });
+    document.querySelector("#price-value").innerHTML = t(priceByUser ? "l.priceValueUser" : "l.priceValueDoc");
+    document.querySelector("#price-note").textContent = t(priceByUser ? "l.priceNoteUser" : "l.priceNoteDoc");
+  }
   document.querySelectorAll("[data-price]").forEach(function (button) {
     button.addEventListener("click", function () {
-      var byUser = button.dataset.price === "user";
-      document.querySelectorAll("[data-price]").forEach(function (item) {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-      document.querySelector("#price-value").innerHTML = byUser
-        ? '$20–80 <small>/ пользователь в месяц</small>'
-        : 'За документ <small>/ цена уточняется</small>';
-      document.querySelector("#price-note").textContent = byUser
-        ? "Диапазон из идеи. Готовность платить проверим после пилота."
-        : "Оплата за документ — альтернативная модель для проверки с бухгалтером.";
+      priceByUser = button.dataset.price === "user";
+      renderPrice();
     });
+  });
+
+  document.addEventListener("langchange", function () {
+    setCorrection(corrected);
+    renderPrice();
   });
 
   var menuButton = document.querySelector(".site-menu-toggle");
